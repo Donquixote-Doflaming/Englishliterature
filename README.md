@@ -1,4 +1,7 @@
 # English Literature — the study wall
+last edited
+11.43 am --------10/12/2026
+
 
 A single-page revision site built from **A Handbook on English Literature** —
 Sharif Hossain Ahmad Chowdhury, 13th edition, revised by Mohammad Abdul Latif
