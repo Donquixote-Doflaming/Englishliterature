@@ -464,6 +464,63 @@ mark{background:transparent;color:inherit}
 .sgread b{font:10px/1 var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .sgread p{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:var(--dim)}
 @media (max-width:640px){.sggrid{grid-template-columns:1fr}}
+
+/* ===== CINEMATIC ARCHIVE REFRESH — shared motion layer ===== */
+:root { --cinematic-x: 50%; --cinematic-y: 20%; }
+html { scroll-behavior: smooth; }
+body { position: relative; isolation: isolate; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(560px circle at var(--cinematic-x) var(--cinematic-y),
+      color-mix(in srgb, var(--accent-color, var(--accent, var(--cp-cyan, #72a7ff))) 12%, transparent), transparent 68%),
+    radial-gradient(900px circle at 92% 4%, rgba(111, 142, 255, .075), transparent 65%);
+  opacity: .9; transition: opacity .35s ease;
+}
+h1, .bigtype, .glitch-title, #top h1 {
+  animation: cinematicHeadline .9s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes cinematicHeadline {
+  from { opacity: 0; transform: translateY(22px); filter: blur(7px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes cinematicFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes cinematicLine {
+  from { transform: scaleX(0); transform-origin: left; }
+  to { transform: scaleX(1); transform-origin: left; }
+}
+header, .topbar, .cp-navbar {
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+}
+button, .btn, .cyber-btn, .pill, .edbtn, .grid-card, .pcard, .vault-card, .stat-card {
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease,
+              border-color .22s ease, filter .22s ease;
+}
+button:hover, .btn:hover, .cyber-btn:hover, .pill:hover, .edbtn:hover {
+  filter: brightness(1.06);
+}
+.grid-card:hover, .pcard:hover, .vault-card:hover, .stat-card:hover {
+  transform: translateY(-4px);
+}
+section h2, .shead h2, .top-title {
+  text-wrap: balance;
+}
+section h2::after, .shead h2::after {
+  content: ""; display: block; height: 2px; width: clamp(34px, 5vw, 64px);
+  margin-top: .22em; background: var(--accent-color, var(--accent, var(--cp-yellow, currentColor)));
+  animation: cinematicLine .8s .15s both;
+}
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent-color, var(--accent, var(--cp-yellow, #72a7ff))); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314130f'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Georgia,serif' text-anchor='middle' fill='%23f4f1ea'%3E%C5%81%3C/text%3E%3C/svg%3E" />
 </head>
@@ -795,5 +852,38 @@ var t=(e,a=document)=>a.querySelector(e),l=(e,a=document)=>[...a.querySelectorAl
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67a1597ac02cc23',t:'MTc5Njg4MzAwNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67a1597ac02cc23',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67a184b4bc45354',t:'MTc5Njg4MzExNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67a184b4bc45354',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>
+
+/* Cinematic pointer ambience + lightweight entrance reveals */
+(() => {
+  const root = document.documentElement;
+  let raf = 0;
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch' || raf) return;
+    raf = requestAnimationFrame(() => {
+      root.style.setProperty('--cinematic-x', `${event.clientX}px`);
+      root.style.setProperty('--cinematic-y', `${event.clientY}px`);
+      raf = 0;
+    });
+  }, { passive: true });
+
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const candidates = document.querySelectorAll('main > section, main section, .pcard, .grid-card, .stat-card, .vault-card, .cp-hero-banner');
+  const seen = new WeakSet();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting || seen.has(entry.target)) return;
+      seen.add(entry.target);
+      entry.target.animate(
+        [{ opacity: .72, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 620, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'none' }
+      );
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: .08, rootMargin: '0px 0px -35px 0px' });
+  candidates.forEach((node) => observer.observe(node));
+})();
+
+</script>
+</body>
 </html>
